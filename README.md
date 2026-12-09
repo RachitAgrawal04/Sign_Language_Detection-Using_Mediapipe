@@ -10,7 +10,7 @@ The application uses MediaPipe to locate and track hand landmarks, OpenCV to pro
 
 The live interface overlays the detected hand landmarks, shows the predicted sign, and builds a short text history from stable detections.
 
-![Live ASL alphabet recognition interface](<Screenshot 2025-11-20 161905.png>)
+![Live ASL alphabet recognition interface](<LinkedIn post.png>)
 
 Gesture samples are collected through a webcam workflow. MediaPipe first detects the hand, then the captured region is prepared for model experimentation.
 
