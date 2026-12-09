@@ -1,105 +1,132 @@
-# Sign Language Detection
+# Real-Time ASL Alphabet Recognition
 
-<br>
+A B.Tech Computer Science final-year project that explores real-time recognition of supported American Sign Language (ASL) alphabet signs from a webcam feed.
 
-https://github.com/RachitAgrawal04/Sign_Language_Detection-Using_Mediapipe
-<br>
+The application uses MediaPipe to locate and track hand landmarks, OpenCV to process and display the camera feed, and gesture-recognition logic to identify supported static signs. The repository also includes utilities for collecting gesture images and experimenting with a TensorFlow/Keras CNN classifier.
 
+> This is an educational prototype for supported alphabet signs, not a full sign-language translation system. Sign languages include dynamic signs, grammar, facial expressions, and context that are outside this project's scope.
 
-<p>This is a Sign language detection model that can accurately recognize and interpret the gestures and movements of hands used in <b>American Sign Language (ASL)</b>.</p>
-<p>
-The model processes real-time video data and provides real-time feedback on the signs being performed. The end goal of this project is to create a tool that can help bridge communication gaps between deaf and hearing individuals and enable more inclusive and accessible interactions in various settings.
-</p>
+## Project in action
 
-<br>
-<img src="sign-language-alphabet.png" width="500" height="350" alt="American Sign Language"></img>
-<i>The image shows signs of the alphabet in ASL.</i>
+The live interface overlays the detected hand landmarks, shows the predicted sign, and builds a short text history from stable detections.
 
+![Live ASL alphabet recognition interface](<Screenshot 2025-11-20 161905.png>)
 
-<br><br>
+Gesture samples are collected through a webcam workflow. MediaPipe first detects the hand, then the captured region is prepared for model experimentation.
 
-## Get Started
+![MediaPipe gesture-capture workflow](<Screenshot 2025-11-20 155727.png>)
 
-You can run this model on your system by installing a couple of things :
-+ [Python](https://www.python.org/downloads/)
-+ [Mediapipe](https://developers.google.com/mediapipe/framework/getting_started/install)
-+ Python libraries and modules like OpenCV, Time, and OS. <br>
-You can get started by checking out any of the setup guides for their installation. However, links to official sites and guides have been attached. 
+## Features
 
+- Real-time webcam input and on-screen feedback
+- MediaPipe hand tracking with 21 hand landmarks
+- Recognition of the supported static alphabet signs shown in the application
+- Detection history and assembled text display
+- Gesture-image capture utility for creating a custom dataset
+- CNN training and evaluation utilities for classification experiments
 
-<br>
+## How it works
 
-## Framework:
+1. OpenCV reads frames from the webcam.
+2. MediaPipe detects a hand and returns its 21 landmark coordinates.
+3. The application evaluates the landmark positions to identify a supported sign.
+4. A sign must remain stable for several frames before it is added to the history, reducing accidental repeated input.
+5. The interface displays the detected sign, hand-tracking status, FPS, and accumulated text.
 
-### Mediapipe 
+## Tech stack
 
-MediaPipe is an open-source framework developed by Google that provides a set of pre-built, customizable building blocks for building multimodal machine learning pipelines. MediaPipe is built on top of TensorFlow, a popular open-source machine-learning framework. 
+| Area | Tools |
+| --- | --- |
+| Hand tracking | MediaPipe |
+| Video capture and UI | OpenCV |
+| Numerical processing | NumPy |
+| Dataset storage | SQLite, pickle |
+| CNN experimentation | TensorFlow/Keras, scikit-learn |
 
-MediaPipe can be used to develop applications for a wide range of multimedia processing tasks, including audio and video processing, gesture recognition, object detection, and augmented reality. In this project, we used the pre-built hand-tracking model of Mediapipe to develop our system. 
+## Getting started
 
-For more about Mediapipe, you can visit the official site of [Mediapipe](https://developers.google.com/mediapipe) or [linked Github repository](https://github.com/google/mediapipe).
+### Prerequisites
 
+- Python 3
+- A webcam
+- A desktop environment that can open OpenCV windows
 
-<br>
+### Installation
 
-## Working of the project:
+```bash
+git clone https://github.com/RachitAgrawal04/Sign_Language_Detection-Using_Mediapipe.git
+cd Sign_Language_Detection-Using_Mediapipe/Sign_Language_Detection-main
+python -m venv .venv
+```
 
-#### 1.  Input data:
+Activate the environment:
 
-The module takes in video or image data as input, which contains one or more hands to
-be tracked.
+```bash
+# Windows PowerShell
+.venv\Scripts\Activate.ps1
 
-#### 2.  Pre-processing:
+# macOS/Linux
+source .venv/bin/activate
+```
 
-The input data is pre-processed to prepare it for analysis. This may involve resizing,
-normalization, or any other required data transformations. 
+Install the runtime packages:
 
-#### 3.  Architecture
+```bash
+pip install opencv-python mediapipe numpy
+```
 
-The hand landmarker model bundle contains a palm detection model and a hand landmarks detection model.
+Run the application:
 
+```bash
+python main.py
+```
 
-#### 4.  Hand detection: 
+Press `Q` to quit. The interface also supports `C` to clear the detection history and `Space` to insert a blank.
 
-The first step in hand tracking is to detect the presence of a hand in the input data. The imported module (mediapipe) uses a machine-learning model to detect the hand in each frame of the video or image. The Palm detection model locates hands within the input image, and the hand landmarks detection model identifies specific hand landmarks on the cropped hand image defined by the palm detection model. 
+## Collecting gesture data
 
-#### 5.  Hand landmark estimation: 
+The capture script saves up to 1,200 processed hand images per gesture. Run it from the project directory:
 
-Once a hand has been detected, the MediaPipe Hand Tracking module uses another machine-learning model to estimate the positions of 21 landmarks on the hand, such as the fingertips, knuckles, and wrist. </p>
+```bash
+python Code/create_gestures_mediapipe.py
+```
 
-#### 6.  Hand tracking:
+Choose a gesture ID and name, keep the hand in frame, then press `C` to start or pause capture. Press `Q` to finish.
 
-The estimated hand landmarks are then tracked across frames of the video or image data to determine the hand's movements and gestures. <br>
-<br>
-<img width="508" alt="Hand Tracking" src="https://github.com/gurkirat20/Sign_Language_Detection/assets/91982831/9d0623e0-bab1-4892-b9c4-b1fb86c05eff">
+## CNN experiments
 
-#### 7.  Post-processing: 
+The repository includes a CNN training script for experiments with the collected gesture images. Install the additional packages first:
 
-Once the hand has been tracked, the output data is post-processed to make it easier to understand or use. In our code, we have returned a list of tuples of id no. , x,y, and z coordinates of each of the 21 landmarks for further use in sign detection.
+```bash
+pip install tensorflow scikit-learn seaborn matplotlib
+```
 
-#### 8.  Output visualization: 
+Then run:
 
-Finally, the results of the hand-tracking analysis are visualized as text on the user’s screen.
-<br><br>
-<img width="200" alt="Output-1" src="https://github.com/gurkirat20/Sign_Language_Detection/assets/91982831/b2de9eee-0df9-4e56-9f2e-ffad98c78d00">
-<img width="200" alt="Output-2" src="https://github.com/gurkirat20/Sign_Language_Detection/assets/91982831/bd3f23eb-a841-40a1-9922-a6b8f68d1dba">
-<br><br>
-<img width="200" alt="Output-3" src="https://github.com/gurkirat20/Sign_Language_Detection/assets/91982831/dc9226f2-ef75-451a-b9ad-6c323f60008c">
-<img width="200" alt="Output-4" src="https://github.com/gurkirat20/Sign_Language_Detection/assets/91982831/9ad5e9e3-ac68-422f-892a-9d0cbe46df1b">
+```bash
+python Code/cnn_model_train.py
+```
 
-<br>
+The script trains a CNN on the prepared train/validation data and saves the best model as `cnn_model_keras2.keras`.
 
-## System Requirements
+## Limitations and next steps
 
-- The operating system should be compatible with the MediaPipe framework and
-any additional software or libraries used in the application.
-- The processor should have sufficient processing power to handle real-time video
-data and machine learning computations.
-- A camera with at least 720p resolution and 30 frames per second (fps) is
-recommended for capturing video data.
+- The prototype focuses on a subset of static ASL alphabet signs.
+- Recognition can vary with lighting, camera angle, hand position, and background.
+- It does not interpret dynamic signs, words, sentences, facial expressions, or ASL grammar.
 
-However, the model uses the Mediapipe framework which is a lightweight framework and can be used for mobile ML solutions.
+Potential next steps include expanding the dataset, evaluating performance on diverse users and environments, supporting dynamic gestures, and designing the project with feedback from Deaf ASL users.
 
-<br>
+## Repository structure
 
-
+```text
+Sign_Language_Detection-main/
+├── main.py                          # Real-time recognition application
+├── HandTrackingModule.py            # MediaPipe hand-tracking wrapper
+├── Code/
+│   ├── create_gestures_mediapipe.py # Webcam dataset collection
+│   ├── cnn_model_train.py           # CNN training experiment
+│   └── evaluate.py                  # Model evaluation utility
+├── gestures/                        # Captured gesture images
+└── cnn_model_keras2.keras           # Saved model artifact
+```
